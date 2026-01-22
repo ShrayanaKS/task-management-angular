@@ -1,1 +1,132 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #f5f6fb;
+  --card: #ffffff;
+  --text: #222;
+  --accent: #6c63ff;
+}
+
+.dark {
+  --bg: #1e1e2f;
+  --card: #2a2a3d;
+  --text: #ffffff;
+}
+
+/* GLOBAL */
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* TOP BAR */
+.topbar {
+  background: var(--accent);
+  color: white;
+  padding: 16px 24px;
+}
+
+/* LAYOUT */
+.layout {
+  display: flex;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: none;
+  background: #f0f0f0;
+  cursor: pointer;
+}
+
+.sidebar h4 {
+  margin-top: 20px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  margin: 4px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.work { background: #e3f2fd; }
+.study { background: #fff3e0; }
+.personal { background: #e8f5e9; }
+
+/* CONTENT */
+.content {
+  flex: 1;
+  padding: 24px;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* CALENDAR */
+.calendar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calendar button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.active-day {
+  background: var(--accent);
+  color: white;
+}
+
+/* SCHEDULE */
+.schedule {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+}
+
+/* SETTINGS */
+.setting-block {
+  margin-bottom: 20px;
+}
+
+.colors {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.purple { background: #6c63ff; }
+.blue { background: #2196f3; }
+.green { background: #4caf50; }
+.pink { background: #e91e63; }

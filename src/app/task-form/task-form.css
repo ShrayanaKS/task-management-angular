@@ -1,0 +1,29 @@
+h2 {
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 14px;
+}
+
+.task-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  outline: none;
+}
+
+.task-input:focus {
+  border-color: #7b68ee;
+  box-shadow: 0 0 0 2px rgba(123,104,238,0.2);
+}
+
+.preview {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}

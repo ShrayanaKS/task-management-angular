@@ -1,0 +1,13 @@
+<h2>Add Task</h2>
+<p class="subtitle">Plan your day efficiently</p>
+
+<input
+  type="text"
+  [(ngModel)]="title"
+  placeholder="What do you want to do?"
+  class="task-input"
+/>
+
+<div class="preview" *ngIf="title">
+  Preview: <strong>{{ title }}</strong>
+</div>

@@ -1,0 +1,75 @@
+<div class="dashboard">
+
+
+  <!-- MAIN -->
+  <main class="content">
+
+    <!-- HEADER -->
+    <div class="header">
+      <h2>My Tasks</h2>
+      <p class="muted">Track and manage your work</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+      <button (click)="filter='all'" [class.active]="filter==='all'">All</button>
+      <button (click)="filter='pending'" [class.active]="filter==='pending'">Pending</button>
+      <button (click)="filter='completed'" [class.active]="filter==='completed'">Completed</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      Completed {{ completedCount }} / {{ tasks.length }}
+      <div class="progress-box">
+  <div class="progress-bar">
+    <div
+      class="progress-fill"
+      [style.width.%]="progressPercent">
+    </div>
+  </div>
+  <small>{{ progressPercent }}% done</small>
+</div>
+
+    </div>
+
+    <!-- ADD TASK -->
+ <div class="add-task">
+  <input
+    type="text"
+    placeholder="Add a new task..."
+    [(ngModel)]="newTaskTitle" />
+
+<select
+  [(ngModel)]="newTaskPriority"
+  name="priority"
+  [ngModelOptions]="{ standalone: true }">
+
+  <option value="Low">Low</option>
+  <option value="Medium">Medium</option>
+  <option value="High">High</option>
+
+</select>
+
+
+
+  <button (click)="addTask()">Add</button>
+</div>
+
+    <!-- TASK LIST -->
+    <div class="task-list">
+      <div
+        class="task-card"
+        *ngFor="let task of filteredTasks"
+        (click)="task.completed = !task.completed"
+        [class.done]="task.completed">
+
+        <span class="check">
+          {{ task.completed ? '✔' : '○' }}
+        </span>
+
+        <span class="title">{{ task.title }}</span>
+      </div>
+    </div>
+
+  </main>
+</div>

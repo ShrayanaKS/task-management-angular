@@ -1,0 +1,9 @@
+.nav {
+  background: linear-gradient(135deg, #6a5acd, #836fff);
+  padding: 26px 40px;
+  color: white;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}

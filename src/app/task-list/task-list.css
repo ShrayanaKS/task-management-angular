@@ -1,0 +1,253 @@
+/* LAYOUT */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f6fb;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px;
+  background: white;
+  padding: 24px;
+  box-shadow: 4px 0 20px rgba(0,0,0,0.05);
+}
+
+.logo {
+  margin-bottom: 30px;
+  color: #6a5acd;
+}
+
+.menu {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 30px;
+}
+
+.menu li {
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+.menu li.active,
+.menu li:hover {
+  background: #6a5acd;
+  color: white;
+}
+
+/* CATEGORIES */
+.categories h4 {
+  margin-bottom: 10px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin: 4px 4px 0 0;
+  font-size: 12px;
+}
+
+.work { background: #e0e7ff; }
+.study { background: #ffe4e6; }
+.personal { background: #dcfce7; }
+
+/* MAIN CONTENT */
+.content {
+  flex: 1;
+  padding: 40px;
+}
+
+/* HEADER */
+.header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.muted {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+/* FILTERS */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  background: #eee;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: #6a5acd;
+  color: white;
+}
+
+/* STATS */
+.stats {
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+/* ADD TASK */
+.add-task {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.add-task input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.add-task button {
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #6a5acd;
+  color: white;
+  cursor: pointer;
+}
+
+/* TASK LIST */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-card {
+  background: white;
+  padding: 14px 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  transition: transform 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+}
+
+.check {
+  font-size: 18px;
+  color: #6a5acd;
+}
+
+.task-card.done {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.progress-box {
+  margin: 12px 0 20px;
+}
+
+.progress-bar {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6a5acd, #9f7aea);
+  transition: width 0.3s;
+}
+.check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #6a5acd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.task-card.done .check {
+  background: #6a5acd;
+  color: white;
+}
+.task-card {
+  animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.task-card {
+  animation: slideUp 0.35s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.progress-fill {
+  transition: width 0.5s ease-in-out;
+}
+/* ===== SAFE POLISH (does NOT break layout) ===== */
+
+/* Center main content a bit */
+.task-list,
+.add-task,
+.tabs,
+.status-box {
+  max-width: 700px;
+}
+
+/* Light background separation */
+:host {
+  background-color: #f5f6fb;
+}
+
+/* Improve task cards slightly */
+.task-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border: 1px solid #e6e6e6;
+}
+
+/* Header spacing */
+.page-title {
+  margin-top: 10px;
+}
+
+/* Tabs look softer */
+.tab {
+  border-radius: 12px;
+}
+
+/* Sidebar text readability (if sidebar exists) */
+.sidebar, .categories {
+  color: #333;
+}

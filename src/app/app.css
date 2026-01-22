@@ -1,0 +1,117 @@
+* {
+  box-sizing: border-box;
+  font-family: Inter, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f7fb;
+}
+
+.topbar {
+  background: #6f5bd3;
+  color: white;
+  padding: 16px 24px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.layout {
+  display: flex;
+  min-height: calc(100vh - 60px);
+}
+
+.sidebar {
+  width: 220px;
+  background: white;
+  padding: 20px;
+  border-right: 1px solid #eee;
+}
+
+.logo {
+  color: #6f5bd3;
+  margin-bottom: 20px;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar button.active {
+  background: #6f5bd3;
+  color: white;
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+.calendar {
+  display: flex;
+  gap: 8px;
+}
+
+.day {
+  padding: 10px;
+  border-radius: 8px;
+  background: #eee;
+}
+
+.chips {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.work { background: #e0ebff; }
+.study { background: #ffe5e5; }
+.personal { background: #e4ffe8; }
+
+.theme-row {
+  display: flex;
+  gap: 10px;
+}
+
+.colors {
+  display: flex;
+  gap: 10px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.purple { background: #6f5bd3; }
+.blue { background: #2196f3; }
+.green { background: #4caf50; }
+.pink { background: #e91e63; }
