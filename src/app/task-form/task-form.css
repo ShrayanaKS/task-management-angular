@@ -1,29 +1,24 @@
+.form-container { max-width: 720px; margin: 0 auto; }
+
 h2 {
-  margin-bottom: 4px;
+  display: flex; align-items: center; gap: 10px;
+  margin: 0 0 4px; font-size: 28px; font-weight: 900;
+  letter-spacing: -0.5px; color: var(--text);
 }
 
-.subtitle {
-  font-size: 14px;
-  color: #777;
-  margin-bottom: 14px;
+.subtitle { color: var(--text-muted); font-size: 14px; margin: 0 0 24px; }
+.form-card { margin-top: 20px; padding: 8px; }
+.full-width { width: 100%; }
+.form-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.form-row mat-form-field { flex: 1; min-width: 150px; }
+
+.submit-btn {
+  margin-top: 16px; padding: 14px; font-size: 15px;
+  font-weight: 700; border-radius: 14px !important;
 }
 
-.task-input {
-  width: 100%;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1px solid #ddd;
-  font-size: 16px;
-  outline: none;
-}
-
-.task-input:focus {
-  border-color: #7b68ee;
-  box-shadow: 0 0 0 2px rgba(123,104,238,0.2);
-}
-
-.preview {
-  margin-top: 12px;
-  font-size: 14px;
-  color: #555;
+.success-msg {
+  background: rgba(34,197,94,0.12); color: #4ade80;
+  padding: 14px 18px; border-radius: 14px;
+  font-size: 14px; margin-bottom: 16px; font-weight: 600;
 }

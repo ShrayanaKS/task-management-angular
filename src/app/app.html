@@ -1,80 +1,60 @@
-<header class="topbar">Task Manager</header>
+<div class="topbar">
+  <div class="topbar-left">
+    <mat-icon class="topbar-icon">bolt</mat-icon>
+    <span class="topbar-title">Taskify</span>
+  </div>
+  <div class="topbar-right">
+    <div class="theme-toggle" (click)="toggleTheme()" matTooltip="Toggle theme">
+      <mat-icon>{{ isDarkMode ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </div>
+    <div class="user-badge" *ngIf="authService.isLoggedIn()">
+      <div class="avatar">{{ authService.getCurrentUser()?.username?.charAt(0)?.toUpperCase() }}</div>
+      <span>{{ authService.getCurrentUser()?.username }}</span>
+    </div>
+    <button mat-icon-button *ngIf="authService.isLoggedIn()" (click)="logout()" matTooltip="Logout" class="logout-btn">
+      <mat-icon>power_settings_new</mat-icon>
+    </button>
+  </div>
+</div>
 
 <div class="layout">
-
-  <!-- SIDEBAR -->
   <aside class="sidebar">
-    <h2 class="logo">Taskify</h2>
+    <nav class="nav-links">
+      <a routerLink="/tasks" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <mat-icon>space_dashboard</mat-icon>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/add-task" routerLinkActive="active-link" class="nav-item">
+        <mat-icon>add_circle_outline</mat-icon>
+        <span>Add Task</span>
+      </a>
+      <a routerLink="/completed" routerLinkActive="active-link" class="nav-item">
+        <mat-icon>verified</mat-icon>
+        <span>Completed</span>
+      </a>
+    </nav>
 
-    <button
-      (click)="currentView='dashboard'"
-      [class.active]="currentView==='dashboard'">
-      Dashboard
-    </button>
+    <div class="sidebar-divider"></div>
 
-    <button
-      (click)="currentView='tasks'"
-      [class.active]="currentView==='tasks'">
-      My Tasks
-    </button>
+    <div class="sidebar-section-label">Quick Filters</div>
+    <div class="quick-filters">
+      <a class="filter-tag all-tag" [routerLink]="['/tasks']" [queryParams]="{}" [class.active-filter]="activeCategory === 'All'" (click)="activeCategory='All'">✨ All</a>
+      <a class="filter-tag work-tag" [routerLink]="['/tasks']" [queryParams]="{category: 'Work'}" [class.active-filter]="activeCategory === 'Work'" (click)="activeCategory='Work'">🏢 Work</a>
+      <a class="filter-tag study-tag" [routerLink]="['/tasks']" [queryParams]="{category: 'Study'}" [class.active-filter]="activeCategory === 'Study'" (click)="activeCategory='Study'">📚 Study</a>
+      <a class="filter-tag personal-tag" [routerLink]="['/tasks']" [queryParams]="{category: 'Personal'}" [class.active-filter]="activeCategory === 'Personal'" (click)="activeCategory='Personal'">🏠 Personal</a>
+    </div>
 
-    <h3>Categories</h3>
-    <div class="chips">
-      <span class="chip work">Work</span>
-      <span class="chip study">Study</span>
-      <span class="chip personal">Personal</span>
+    <div class="sidebar-bottom">
+      <a routerLink="/login" *ngIf="!authService.isLoggedIn()" class="login-link">
+        <mat-icon>lock_open</mat-icon> Sign In
+      </a>
+      <div *ngIf="authService.isLoggedIn()" class="signed-in-badge">
+        <mat-icon>check_circle</mat-icon> Signed in
+      </div>
     </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="content">
-
-    <!-- DASHBOARD -->
-    <section *ngIf="currentView==='dashboard'" class="dashboard">
-
-      <div class="card">
-        <h3>January 2026</h3>
-        <div class="calendar">
-          <span class="day">20</span>
-          <span class="day">21</span>
-          <span class="day">22</span>
-          <span class="day">23</span>
-          <span class="day">24</span>
-          <span class="day">25</span>
-          <span class="day">26</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Today’s Schedule</h3>
-        <p><b>09:00</b> Learn Angular</p>
-        <p><b>11:00</b> Do Assignment</p>
-        <p><b>16:00</b> Prepare Resume</p>
-      </div>
-
-      <div class="card">
-        <h3>Theme Settings</h3>
-        <p>Mode</p>
-        <div class="theme-row">
-          <button>Light</button>
-          <button>Dark</button>
-        </div>
-
-        <p>Accent Color</p>
-        <div class="colors">
-          <span class="dot purple"></span>
-          <span class="dot blue"></span>
-          <span class="dot green"></span>
-          <span class="dot pink"></span>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- TASK LIST -->
-    <section *ngIf="currentView==='tasks'">
-      <app-task-list></app-task-list>
-    </section>
-
+    <router-outlet></router-outlet>
   </main>
 </div>

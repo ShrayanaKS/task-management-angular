@@ -1,13 +1,120 @@
-<h2>Add Task</h2>
-<p class="subtitle">Plan your day efficiently</p>
+<div class="form-container">
+  <h2><mat-icon>add_circle</mat-icon> Add New Task</h2>
+  <p class="subtitle">Choose Reactive Form or Template-Driven Form</p>
 
-<input
-  type="text"
-  [(ngModel)]="title"
-  placeholder="What do you want to do?"
-  class="task-input"
-/>
+  <mat-tab-group>
 
-<div class="preview" *ngIf="title">
-  Preview: <strong>{{ title }}</strong>
+    <!-- TAB 1: REACTIVE FORM -->
+    <mat-tab label="Reactive Form">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <div class="success-msg" *ngIf="reactiveSuccess">✅ {{ reactiveSuccess }}</div>
+
+          <form [formGroup]="taskForm" (ngSubmit)="onReactiveSubmit()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Task Title</mat-label>
+              <input matInput formControlName="title" placeholder="What do you want to do?">
+              <mat-error *ngIf="taskForm.get('title')?.hasError('required')">Title is required</mat-error>
+              <mat-error *ngIf="taskForm.get('title')?.hasError('minlength')">Minimum 3 characters</mat-error>
+              <mat-error *ngIf="taskForm.get('title')?.hasError('maxlength')">Maximum 50 characters</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description</mat-label>
+              <textarea matInput formControlName="description" rows="3" placeholder="Add details..."></textarea>
+              <mat-hint align="end">{{ taskForm.get('description')?.value?.length || 0 }}/200</mat-hint>
+              <mat-error *ngIf="taskForm.get('description')?.hasError('maxlength')">Maximum 200 characters</mat-error>
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Category</mat-label>
+                <mat-select formControlName="category">
+                  <mat-option value="Work">Work</mat-option>
+                  <mat-option value="Study">Study</mat-option>
+                  <mat-option value="Personal">Personal</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Priority</mat-label>
+                <mat-select formControlName="priority">
+                  <mat-option value="Low">Low</mat-option>
+                  <mat-option value="Medium">Medium</mat-option>
+                  <mat-option value="High">High</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Due Date</mat-label>
+                <input matInput [matDatepicker]="picker" formControlName="dueDate">
+                <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                <mat-datepicker #picker></mat-datepicker>
+                <mat-error *ngIf="taskForm.get('dueDate')?.hasError('required')">Due date is required</mat-error>
+              </mat-form-field>
+            </div>
+
+            <button mat-raised-button color="primary" type="submit" class="full-width submit-btn" [disabled]="taskForm.invalid">
+              <mat-icon>save</mat-icon> Create Task (Reactive)
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+    <!-- TAB 2: TEMPLATE-DRIVEN FORM -->
+    <mat-tab label="Template-Driven Form">
+      <mat-card class="form-card">
+        <mat-card-content>
+          <div class="success-msg" *ngIf="tdSuccess">✅ {{ tdSuccess }}</div>
+
+          <form #tdForm="ngForm" (ngSubmit)="onTemplateSubmit()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Task Title</mat-label>
+              <input matInput [(ngModel)]="tdTitle" name="tdTitle" required minlength="3" maxlength="50" #titleRef="ngModel" placeholder="What do you want to do?">
+              <mat-error *ngIf="titleRef.hasError('required')">Title is required</mat-error>
+              <mat-error *ngIf="titleRef.hasError('minlength')">Minimum 3 characters</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Description</mat-label>
+              <textarea matInput [(ngModel)]="tdDescription" name="tdDescription" maxlength="200" rows="3" placeholder="Add details..."></textarea>
+              <mat-hint align="end">{{ tdDescription.length }}/200</mat-hint>
+            </mat-form-field>
+
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Category</mat-label>
+                <mat-select [(ngModel)]="tdCategory" name="tdCategory" required>
+                  <mat-option value="Work">Work</mat-option>
+                  <mat-option value="Study">Study</mat-option>
+                  <mat-option value="Personal">Personal</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Priority</mat-label>
+                <mat-select [(ngModel)]="tdPriority" name="tdPriority" required>
+                  <mat-option value="Low">Low</mat-option>
+                  <mat-option value="Medium">Medium</mat-option>
+                  <mat-option value="High">High</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Due Date</mat-label>
+                <input matInput type="date" [(ngModel)]="tdDueDate" name="tdDueDate" required #dueDateRef="ngModel">
+                <mat-error *ngIf="dueDateRef.hasError('required')">Due date is required</mat-error>
+              </mat-form-field>
+            </div>
+
+            <button mat-raised-button color="accent" type="submit" class="full-width submit-btn" [disabled]="tdForm.invalid">
+              <mat-icon>save</mat-icon> Create Task (Template-Driven)
+            </button>
+          </form>
+        </mat-card-content>
+      </mat-card>
+    </mat-tab>
+
+  </mat-tab-group>
 </div>

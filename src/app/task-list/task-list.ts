@@ -1,98 +1,113 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { CommonModule, AsyncPipe, DatePipe, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule, ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressBarModule } from '@angular/material/progress-bar';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatDialog/*, MatDialogModule*/ } from '@angular/material/dialog';
 import { Task } from '../models/task.model';
+import { TaskService } from '../services/task.service';
+import { HighlightPriorityDirective } from '../directives/highlight-priority.directive';
+import { HighlightOverdueDirective } from '../directives/highlight-overdue.directive';
+import { ConfirmDialogComponent } from '../shared/confirm-dialog';
 
 @Component({
   selector: 'app-task-list',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule, FormsModule, RouterModule, DatePipe, SlicePipe,
+    MatCardModule, MatButtonModule, MatIconModule, MatProgressBarModule,
+    MatChipsModule, MatTableModule, MatFormFieldModule, MatInputModule,
+    MatSelectModule, MatTooltipModule,
+    HighlightPriorityDirective, HighlightOverdueDirective
+  ],
   templateUrl: './task-list.html',
   styleUrls: ['./task-list.css']
 })
-export class TaskListComponent {
+export class TaskListComponent implements OnInit {
+  tasks$!: Observable<Task[]>;
+  allTasks: Task[] = [];
+  filter = 'all';
+  selectedCategory = 'All';
+  selectedPriority = 'All';
 
-
-  // TASK DATA
-tasks: Task[] = [
-  {
-    id: 1,
-    title: 'Learn Angular',
-    completed: false,
-    category: 'Study',
-    priority: 'High'
-  },
-  {
-    id: 2,
-    title: 'Do Assignment',
-    completed: false,
-    category: 'Study',
-    priority: 'Medium'
-  },
-  {
-    id: 3,
-    title: 'Prepare Resume',
-    completed: false,
-    category: 'Work',
-    priority: 'High'
-  }
-];
-
-  // ADD TASK INPUTS
-  newTaskTitle: string = '';
+  newTaskTitle = '';
+  newTaskDescription = '';
   newTaskCategory: 'Work' | 'Study' | 'Personal' = 'Work';
+  newTaskPriority: 'Low' | 'Medium' | 'High' = 'Medium';
+  newTaskDueDate = '';
 
-  // FILTER
-  filter: 'all' | 'pending' | 'completed' = 'all';
-newTaskPriority: 'Low' | 'Medium' | 'High' = 'Medium';
+  displayedColumns = ['status', 'title', 'category', 'priority', 'dueDate', 'actions'];
 
-  // ADD TASK
-addTask() {
-  if (this.newTaskTitle.trim() === '') return;
+  constructor(
+    private taskService: TaskService,
+    private dialog: MatDialog,
+    private route: ActivatedRoute
+  ) {}
 
-  this.tasks.push({
-    id: this.tasks.length + 1,
-    title: this.newTaskTitle,
-    completed: false,
-    category: this.newTaskCategory,
-    priority: this.newTaskPriority
-  });
-
-  this.newTaskTitle = '';
-}
-
-  // COMPLETED COUNT
-  get completedCount(): number {
-    return this.tasks.filter(task => task.completed).length;
+  ngOnInit(): void {
+    this.tasks$ = this.taskService.getTasks$();
+    this.tasks$.subscribe(tasks => this.allTasks = tasks);
+    this.route.queryParams.subscribe(params => {
+      this.selectedCategory = params['category'] || 'All';
+    });
   }
 
-  // FILTERED TASKS
   get filteredTasks(): Task[] {
-  let filtered = this.tasks;
-
-  if (this.filter === 'pending') {
-    filtered = filtered.filter(t => !t.completed);
+    let filtered = this.allTasks;
+    if (this.filter === 'pending') filtered = filtered.filter(t => !t.completed);
+    if (this.filter === 'completed') filtered = filtered.filter(t => t.completed);
+    if (this.selectedCategory !== 'All') filtered = filtered.filter(t => t.category === this.selectedCategory);
+    if (this.selectedPriority !== 'All') filtered = filtered.filter(t => t.priority === this.selectedPriority);
+    return filtered;
   }
 
-  if (this.filter === 'completed') {
-    filtered = filtered.filter(t => t.completed);
+  get completedCount(): number {
+    return this.allTasks.filter(t => t.completed).length;
   }
 
-  if (this.selectedCategory !== 'All') {
-    filtered = filtered.filter(
-      t => t.category === this.selectedCategory
-    );
-  }
-
-  return filtered;
-}
-
-
-  // PROGRESS %
   get progressPercent(): number {
-    if (this.tasks.length === 0) return 0;
-    return Math.round((this.completedCount / this.tasks.length) * 100);
+    if (this.allTasks.length === 0) return 0;
+    return Math.round((this.completedCount / this.allTasks.length) * 100);
   }
-  selectedCategory: 'All' | 'Work' | 'Study' | 'Personal' = 'All';
 
+  addTask(): void {
+    if (!this.newTaskTitle.trim()) return;
+    this.taskService.addTask({
+      title: this.newTaskTitle,
+      description: this.newTaskDescription || 'No description provided.',
+      completed: false,
+      category: this.newTaskCategory,
+      priority: this.newTaskPriority,
+      dueDate: this.newTaskDueDate || new Date(Date.now() + 7 * 86400000).toISOString().split('T')[0]
+    });
+    this.newTaskTitle = '';
+    this.newTaskDescription = '';
+    this.newTaskDueDate = '';
+  }
+
+  toggleComplete(task: Task): void {
+    this.taskService.toggleComplete(task.id);
+  }
+
+  deleteTask(id: number, event: Event): void {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '380px',
+      data: { title: 'Delete Task', message: 'Are you sure you want to delete this task?', confirmText: 'Delete' }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) this.taskService.deleteTask(id);
+    });
+  }
 }
